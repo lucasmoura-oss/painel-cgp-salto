@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Painel de Processos — CGP · IFSP Campus Salto</title>
+<meta name="description" content="Catálogo dos fluxogramas de processos de pessoal da Coordenadoria de Gestão de Pessoas do IFSP Campus Salto.">
+<style>
+:root{
+  --roxo:#5B3E8F;
+  --roxo-esc:#3A2560;
+  --azul:#1F5C8B;
+  --tinta:#211E2C;
+  --tinta-2:#6A6579;
+  --papel:#EFEEF3;
+  --ficha:#FFFFFF;
+  --linha:#DCD8E4;
+  --linha-forte:#C6C0D4;
+  --foco:#8B6FC4;
+  --serif: Georgia,'Iowan Old Style','Palatino Linotype','Times New Roman',serif;
+  --sans: -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+  --mono: ui-monospace,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{
+  font-family:var(--sans);color:var(--tinta);background:var(--papel);
+  background-image:linear-gradient(var(--linha) 1px,transparent 1px),linear-gradient(90deg,var(--linha) 1px,transparent 1px);
+  background-size:34px 34px;background-position:-1px -1px;
+  line-height:1.55;-webkit-font-smoothing:antialiased;min-height:100vh;
+}
+:focus-visible{outline:2.5px solid var(--foco);outline-offset:3px;border-radius:3px;}
+
+header{background:linear-gradient(135deg,var(--roxo-esc) 0%,var(--roxo) 58%,var(--azul) 100%);color:#fff;padding:38px 24px 30px;border-bottom:3px solid var(--roxo-esc);}
+.wrap{max-width:1080px;margin:0 auto;}
+.eyebrow{font-family:var(--mono);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.75);margin-bottom:12px;}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(28px,4.4vw,40px);line-height:1.12;letter-spacing:-.01em;margin-bottom:10px;}
+.sub{max-width:62ch;color:rgba(255,255,255,.82);font-size:15px;}
+
+.controls{max-width:1080px;margin:-24px auto 0;padding:0 24px;position:sticky;top:0;z-index:20;}
+.bar{background:var(--ficha);border:1px solid var(--linha-forte);border-radius:12px;box-shadow:0 6px 20px rgba(33,30,44,.10);padding:12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;}
+.searchbox{flex:1 1 260px;display:flex;align-items:center;gap:9px;padding:0 12px;border:1px solid var(--linha);border-radius:8px;background:#FBFAFD;}
+.searchbox svg{flex-shrink:0;color:var(--tinta-2);}
+#busca{flex:1;border:0;background:transparent;padding:10px 0;font:inherit;font-size:15px;color:var(--tinta);}
+#busca:focus{outline:none;}
+.searchbox:focus-within{border-color:var(--foco);box-shadow:0 0 0 3px rgba(139,111,196,.16);}
+.kbd{font-family:var(--mono);font-size:11px;color:var(--tinta-2);border:1px solid var(--linha-forte);border-bottom-width:2px;border-radius:4px;padding:1px 5px;background:#fff;}
+.chips{display:flex;gap:6px;flex-wrap:wrap;}
+.chip{font-family:var(--mono);font-size:11.5px;letter-spacing:.04em;text-transform:uppercase;padding:8px 12px;border-radius:7px;border:1px solid var(--linha-forte);background:#fff;color:var(--tinta-2);cursor:pointer;transition:.15s;}
+.chip:hover{border-color:var(--roxo);color:var(--roxo);}
+.chip[aria-pressed="true"]{background:var(--roxo);border-color:var(--roxo);color:#fff;}
+
+main{max-width:1080px;margin:0 auto;padding:34px 24px 70px;}
+.count{font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--tinta-2);margin:14px 2px 18px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:26px 22px;}
+
+.ficha{position:relative;margin-top:22px;background:var(--ficha);border:1px solid var(--linha-forte);border-radius:0 10px 10px 10px;padding:20px 20px 18px;text-align:left;font:inherit;color:inherit;cursor:pointer;width:100%;display:flex;flex-direction:column;gap:12px;box-shadow:0 1px 0 rgba(33,30,44,.05);transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;}
+.ficha::before{content:attr(data-area);position:absolute;left:-1px;top:-23px;height:23px;display:flex;align-items:center;padding:0 14px 1px;background:var(--cor,var(--roxo));color:#fff;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;border-radius:7px 7px 0 0;white-space:nowrap;max-width:calc(100% + 2px);overflow:hidden;text-overflow:ellipsis;}
+.ficha::after{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--cor,var(--roxo));border-radius:0 0 0 9px;}
+.ficha:hover,.ficha:focus-visible{transform:translateY(-3px);box-shadow:0 10px 26px rgba(33,30,44,.14);border-color:var(--cor,var(--roxo));}
+.ficha-topo{display:flex;justify-content:space-between;align-items:baseline;gap:10px;}
+.codigo{font-family:var(--mono);font-size:12px;letter-spacing:.08em;color:var(--cor,var(--roxo));font-weight:600;}
+.atualizado{font-family:var(--mono);font-size:10.5px;color:var(--tinta-2);}
+.ficha h2{font-family:var(--serif);font-weight:400;font-size:21px;line-height:1.22;}
+.ficha p{font-size:14.2px;color:var(--tinta-2);line-height:1.5;}
+.base{font-family:var(--mono);font-size:11px;color:var(--tinta-2);border-top:1px dashed var(--linha-forte);padding-top:10px;line-height:1.7;}
+.base b{color:var(--tinta);font-weight:600;}
+.tags{display:flex;flex-wrap:wrap;gap:5px;}
+.tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;padding:3px 8px;border-radius:20px;background:var(--papel);border:1px solid var(--linha);color:var(--tinta-2);}
+.abrir{margin-top:2px;font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--cor,var(--roxo));font-weight:600;display:flex;align-items:center;gap:6px;}
+.ficha:hover .abrir span{transform:translateX(4px);}
+.abrir span{transition:transform .18s ease;display:inline-block;}
+
+.vazio{border:1px dashed var(--linha-forte);border-radius:12px;background:rgba(255,255,255,.6);padding:48px 24px;text-align:center;color:var(--tinta-2);}
+.vazio strong{display:block;font-family:var(--serif);font-size:20px;color:var(--tinta);font-weight:400;margin-bottom:6px;}
+.limpar{margin-top:14px;background:var(--roxo);color:#fff;border:0;border-radius:7px;padding:9px 16px;font:inherit;font-size:14px;cursor:pointer;}
+
+footer{border-top:1px solid var(--linha-forte);background:rgba(255,255,255,.55);padding:26px 24px 40px;}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:12.5px;color:var(--tinta-2);}
+footer .mono{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;}
+
+.viewer{position:fixed;inset:0;z-index:100;background:var(--papel);display:none;flex-direction:column;}
+.viewer.on{display:flex;}
+.viewer-bar{background:var(--tinta);color:#fff;padding:10px 14px;display:flex;align-items:center;gap:12px;border-bottom:3px solid var(--cor,var(--roxo));}
+.voltar{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.22);color:#fff;border-radius:7px;padding:8px 13px;font:inherit;font-size:13.5px;cursor:pointer;display:flex;align-items:center;gap:7px;flex-shrink:0;transition:.15s;}
+.voltar:hover{background:rgba(255,255,255,.2);}
+.viewer-tit{flex:1;min-width:0;}
+.viewer-tit .c{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;color:rgba(255,255,255,.6);text-transform:uppercase;}
+.viewer-tit .t{font-family:var(--serif);font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.acoes{display:flex;gap:7px;flex-shrink:0;}
+.acao{background:transparent;border:1px solid rgba(255,255,255,.22);color:rgba(255,255,255,.9);border-radius:7px;padding:8px 12px;font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:5px;transition:.15s;}
+.acao:hover{background:rgba(255,255,255,.14);color:#fff;}
+#quadro{flex:1;width:100%;border:0;background:#fff;}
+@media (max-width:640px){.acoes .rotulo{display:none;}.grid{grid-template-columns:1fr;}header{padding:30px 20px 26px;}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="eyebrow">Coordenadoria de Gestão de Pessoas · IFSP Campus Salto</div>
+    <h1>Painel de Processos</h1>
+    <p class="sub">Catálogo dos fluxogramas de pessoal do campus. Escolha o processo e abra o passo a passo completo — base legal, responsáveis e caminho no SUAP.</p>
+  </div>
+</header>
+
+<div class="controls">
+  <div class="bar">
+    <label class="searchbox" for="busca">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input id="busca" type="search" placeholder="Buscar por processo, base legal ou responsável…" autocomplete="off" aria-label="Buscar processo">
+      <span class="kbd" aria-hidden="true">/</span>
+    </label>
+    <div class="chips" id="chips" role="group" aria-label="Filtrar por área"></div>
+  </div>
+</div>
+
+<main>
+  <div class="count"><span id="contador"></span><span>Clique na ficha para abrir o fluxograma</span></div>
+  <div class="grid" id="grade"></div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="mono">CGP · IFSP Campus Salto</span>
+    <span>Documento de apoio. Em caso de divergência, prevalece a norma vigente.</span>
+  </div>
+</footer>
+
+<div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="Fluxograma">
+  <div class="viewer-bar" id="vbar">
+    <button class="voltar" id="btnVoltar">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+      Painel
+    </button>
+    <div class="viewer-tit">
+      <div class="c" id="vcod"></div>
+      <div class="t" id="vtit"></div>
+    </div>
+    <div class="acoes">
+      <a class="acao" id="btnAba" href="#" target="_blank" rel="noopener" title="Abrir em nova aba">↗ <span class="rotulo">Nova aba</span></a>
+      <a class="acao" id="btnBaixar" href="#" download title="Baixar este fluxograma">↓ <span class="rotulo">Baixar</span></a>
+      <button class="acao" id="btnImprimir" title="Imprimir ou salvar em PDF">⎙ <span class="rotulo">Imprimir</span></button>
+    </div>
+  </div>
+  <iframe id="quadro" title="Fluxograma" src="about:blank"></iframe>
+</div>
+
+<script>
+/* =====================================================================
+   BANCO DE PROCESSOS  —  é AQUI que você cadastra um fluxograma novo.
+
+   Passo a passo:
+   1. Suba o arquivo HTML do fluxograma nesta mesma pasta do repositório.
+   2. Copie um bloco { ... } abaixo, cole no fim da lista e edite os campos.
+   3. O campo "arquivo" deve ser exatamente o nome do arquivo enviado.
+   4. Se for de uma área nova, acrescente-a antes, na lista AREAS.
+   Pronto — o card aparece sozinho no painel.
+   ===================================================================== */
+
+const AREAS = [
+  { id:'estagio',  nome:'Estágio probatório', cor:'#1557A6' },
+  { id:'progress', nome:'Progressão',         cor:'#2F7A54' },
+  { id:'aposent',  nome:'Aposentadoria',      cor:'#5B3E8F' }
+];
+
+const PROCESSOS = [
+  {
+    id:'estagio-probatorio',
+    codigo:'CGP-01',
+    titulo:'Estágio Probatório — Docentes e TAEs',
+    area:'estagio',
+    resumo:'As três etapas da avaliação do estágio probatório (10º, 22º e 32º mês), com os modelos e o passo a passo no SUAP. Fluxos separados para Docente e TAE.',
+    base:['Res. nº 14/2022 (Docentes)','Res. nº 15/2022 (TAEs)'],
+    atores:['CGP','Chefia imediata','Servidor','Comissão'],
+    atualizado:'Modelo anterior ao AvaliaGov',
+    chaves:'estagio probatorio avaliacao especial de desempenho comissao 10 22 32 mes suap docente tae efetivacao',
+    arquivo:'estagio-probatorio.html'
+  },
+  {
+    id:'avaliagov-ep',
+    codigo:'CGP-02',
+    titulo:'AvaliaGov EP — ciclo completo',
+    area:'estagio',
+    resumo:'Ciclo avaliativo no AvaliaGov: preparação pela chefia, avaliação (chefia, servidor e pares), ciência, reconsideração e recurso à CAD — e o fluxo da Gestão de Pessoas / CAD.',
+    base:['Decreto nº 12.374/2025','IN SGP/MGI nº 122/2025'],
+    atores:['Chefia imediata','Servidor','Pares','CGP','CAD'],
+    atualizado:'Atualizado em 12/06/2026',
+    chaves:'avaliagov ep gov.br cad comissao de avaliacao de desempenho recurso reconsideracao nota ciencia pares gestao de pessoas',
+    arquivo:'avaliagov-ep.html'
+  },
+  {
+    id:'progressao-merito',
+    codigo:'CGP-03',
+    titulo:'Avaliação de Desempenho — Progressão por Mérito',
+    area:'progress',
+    resumo:'Rito da progressão por mérito profissional, da abertura do processo pela CGP à homologação: indicação dos avaliadores, avaliações e conferência do interstício de 12 meses.',
+    base:['Res. nº 349/2008 (Anexo II)','Lei nº 15.141/2025'],
+    atores:['CGP','Chefia imediata','Servidor','Avaliadores'],
+    atualizado:'Interstício de 12 meses',
+    chaves:'progressao por merito profissional avaliacao de desempenho intersticio padrao classe nivel pares equipe homologacao',
+    arquivo:'progressao-merito.html'
+  },
+  {
+    id:'aposentadoria',
+    codigo:'CGP-04',
+    titulo:'Aposentadoria',
+    area:'aposent',
+    resumo:'Quem apresenta o quê: documentos pessoais do servidor e certidões da CGP, com o passo a passo no SUAP — do requerimento à publicação no DOU. Inclui checklist de documentos.',
+    base:['Lei nº 8.112/90','Lei nº 9.784/99, art. 49 (prazo de 30 dias)'],
+    atores:['Servidor','CGP'],
+    atualizado:'Processo eletrônico SUAP',
+    chaves:'aposentadoria requerimento certidao tempo de contribuicao averbacao quintos incentivo a qualificacao dou publicacao checklist',
+    arquivo:'aposentadoria.html'
+  }
+];
+
+/* ===================== daqui para baixo, não precisa mexer ===================== */
+
+const grade=document.getElementById('grade'), chips=document.getElementById('chips'),
+      busca=document.getElementById('busca'), contador=document.getElementById('contador'),
+      viewer=document.getElementById('viewer'), quadro=document.getElementById('quadro');
+let areaAtiva='todos', atual=null;
+
+[{id:'todos',nome:'Todos'},...AREAS].forEach((a,i)=>{
+  const b=document.createElement('button');
+  b.className='chip'; b.textContent=a.nome; b.setAttribute('aria-pressed', i===0);
+  b.onclick=()=>{areaAtiva=a.id;[...chips.children].forEach(c=>c.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');render();};
+  chips.appendChild(b);
+});
+
+const cor=id=>(AREAS.find(a=>a.id===id)||{}).cor||'#5B3E8F';
+const nomeArea=id=>(AREAS.find(a=>a.id===id)||{}).nome||'';
+
+function render(){
+  const q=busca.value.trim().toLowerCase();
+  const itens=PROCESSOS.filter(p=>{
+    if(areaAtiva!=='todos'&&p.area!==areaAtiva) return false;
+    if(!q) return true;
+    return (p.titulo+' '+p.resumo+' '+p.base.join(' ')+' '+p.atores.join(' ')+' '+p.chaves+' '+p.codigo+' '+nomeArea(p.area)).toLowerCase().includes(q);
+  });
+
+  contador.textContent = itens.length===PROCESSOS.length
+    ? PROCESSOS.length+' processos mapeados'
+    : itens.length+' de '+PROCESSOS.length+' processos';
+
+  grade.innerHTML='';
+  if(!itens.length){
+    grade.style.gridTemplateColumns='1fr';
+    const v=document.createElement('div');
+    v.className='vazio';
+    v.innerHTML='<strong>Nenhum processo encontrado</strong>Ajuste a busca ou volte para todas as áreas.<br><button class="limpar" id="btnLimpar">Ver todos os processos</button>';
+    grade.appendChild(v);
+    document.getElementById('btnLimpar').onclick=()=>{busca.value='';areaAtiva='todos';[...chips.children].forEach((c,i)=>c.setAttribute('aria-pressed',i===0));render();};
+    return;
+  }
+  grade.style.gridTemplateColumns='';
+  itens.forEach(p=>{
+    const f=document.createElement('button');
+    f.className='ficha';
+    f.style.setProperty('--cor',cor(p.area));
+    f.setAttribute('data-area',nomeArea(p.area));
+    f.innerHTML='<div class="ficha-topo"><span class="codigo">'+p.codigo+'</span><span class="atualizado">'+p.atualizado+'</span></div>'+
+      '<h2>'+p.titulo+'</h2><p>'+p.resumo+'</p>'+
+      '<div class="tags">'+p.atores.map(a=>'<span class="tag">'+a+'</span>').join('')+'</div>'+
+      '<div class="base"><b>Base legal:</b> '+p.base.join(' · ')+'</div>'+
+      '<div class="abrir">Abrir fluxograma <span>→</span></div>';
+    f.onclick=()=>{location.hash='/fluxo/'+p.id;};
+    grade.appendChild(f);
+  });
+}
+
+function abrir(p){
+  atual=p;
+  document.getElementById('vcod').textContent=p.codigo+' · '+nomeArea(p.area);
+  document.getElementById('vtit').textContent=p.titulo;
+  document.getElementById('vbar').style.setProperty('--cor',cor(p.area));
+  document.getElementById('btnAba').href=p.arquivo;
+  document.getElementById('btnBaixar').href=p.arquivo;
+  document.getElementById('btnBaixar').setAttribute('download',p.arquivo);
+  quadro.src=p.arquivo;
+  viewer.classList.add('on');
+  document.body.style.overflow='hidden';
+  document.getElementById('btnVoltar').focus();
+}
+function fechar(){
+  viewer.classList.remove('on');
+  quadro.src='about:blank';
+  atual=null;
+  document.body.style.overflow='';
+}
+function rota(){
+  const m=location.hash.match(/^#\/fluxo\/(.+)$/);
+  const p=m&&PROCESSOS.find(x=>x.id===m[1]);
+  if(p) abrir(p); else fechar();
+}
+window.addEventListener('hashchange',rota);
+document.getElementById('btnVoltar').onclick=()=>{location.hash='';};
+document.getElementById('btnImprimir').onclick=()=>{
+  try{ quadro.contentWindow.focus(); quadro.contentWindow.print(); }
+  catch(e){ alert('Abra o fluxograma em nova aba e imprima por lá.'); }
+};
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&viewer.classList.contains('on')) location.hash='';
+  if(e.key==='/'&&document.activeElement!==busca&&!viewer.classList.contains('on')){e.preventDefault();busca.focus();}
+});
+busca.addEventListener('input',render);
+
+render();
+rota();
+</script>
+</body>
+</html>

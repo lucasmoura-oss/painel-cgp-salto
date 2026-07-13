@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fluxograma de Aposentadoria — IFSP Campus Salto</title>
+<style>
+  :root{
+    --cgp: #5B3E8F;
+    --cgp-dark: #40296B;
+    --cgp-tint: #EFE9F7;
+    --servidor: #1F5C8B;
+    --servidor-dark: #164567;
+    --servidor-tint: #E7F0F7;
+    --amber: #A8681B;
+    --amber-tint: #FBF0DF;
+    --green: #2F7A54;
+    --green-tint: #E7F4EC;
+    --ink: #26252B;
+    --ink-soft: #625F6B;
+    --paper: #FAF8F5;
+    --card: #FFFFFF;
+    --line: #E4E0D8;
+    --serif: Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Times New Roman', serif;
+    --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--sans);
+    line-height:1.5;
+  }
+  .wrap{max-width:1180px;margin:0 auto;padding:0 28px 80px;}
+
+  /* HEADER */
+  header{
+    background:linear-gradient(135deg,var(--cgp-dark) 0%, var(--cgp) 62%, var(--servidor) 100%);
+    color:#fff;
+    padding:52px 28px 40px;
+    margin-bottom:44px;
+  }
+  header .wrap{padding:0;max-width:1180px;margin:0 auto;}
+  .eyebrow{
+    font-size:12.5px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:rgba(255,255,255,.72);
+    font-weight:600;
+    margin-bottom:14px;
+  }
+  h1{
+    font-family:var(--serif);
+    font-size:40px;
+    font-weight:400;
+    line-height:1.15;
+    margin:0 0 12px;
+    max-width:760px;
+  }
+  header p.sub{
+    max-width:640px;
+    font-size:15.5px;
+    color:rgba(255,255,255,.86);
+    margin:0;
+  }
+  .badge-row{display:flex;gap:10px;margin-top:26px;flex-wrap:wrap;}
+  .badge{
+    font-size:12px;
+    padding:6px 12px;
+    border-radius:999px;
+    background:rgba(255,255,255,.14);
+    border:1px solid rgba(255,255,255,.28);
+    font-weight:600;
+    letter-spacing:.02em;
+  }
+
+  /* STEPPER */
+  .stepper{
+    display:flex;
+    gap:0;
+    margin-bottom:48px;
+    border:1px solid var(--line);
+    background:var(--card);
+    border-radius:14px;
+    overflow:hidden;
+  }
+  .step-tab{
+    flex:1;
+    padding:16px 14px;
+    text-align:left;
+    background:transparent;
+    border:none;
+    border-right:1px solid var(--line);
+    cursor:pointer;
+    font-family:var(--sans);
+    color:var(--ink-soft);
+    position:relative;
+    transition:background .15s ease;
+  }
+  .step-tab:last-child{border-right:none;}
+  .step-tab:hover{background:#F4F1EA;}
+  .step-tab .num{
+    font-family:var(--serif);
+    font-size:20px;
+    color:var(--cgp);
+    display:block;
+    margin-bottom:4px;
+  }
+  .step-tab .lbl{font-size:12.5px;font-weight:600;color:var(--ink);}
+  .step-tab.active{background:var(--cgp-tint);}
+  .step-tab.active .num{color:var(--cgp-dark);}
+  .step-tab.active::after{
+    content:'';
+    position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--cgp);
+  }
+
+  .step-panel{display:none;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:30px 32px;margin-bottom:52px;}
+  .step-panel.active{display:block;}
+  .step-panel h3{font-family:var(--serif);font-weight:400;font-size:22px;margin:0 0 6px;color:var(--cgp-dark);}
+  .step-panel .path{
+    font-size:13px;color:var(--ink-soft);margin-bottom:20px;
+    background:#F4F1EA;padding:10px 14px;border-radius:8px;
+    font-family:'SF Mono', Menlo, Consolas, monospace;
+  }
+  .step-panel ol{margin:0;padding-left:20px;}
+  .step-panel ol li{margin-bottom:9px;font-size:14.5px;}
+  .step-panel ol li b{color:var(--ink);}
+  .step-note{
+    margin-top:18px;padding:12px 16px;background:var(--amber-tint);border-left:3px solid var(--amber);
+    border-radius:0 8px 8px 0;font-size:13.5px;color:#5C3D10;
+  }
+
+  /* SECTION LABEL */
+  .section-head{margin-bottom:24px;}
+  .section-head .eyebrow-dark{
+    font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft);font-weight:700;margin-bottom:8px;
+  }
+  .section-head h2{font-family:var(--serif);font-weight:400;font-size:28px;margin:0;color:var(--ink);}
+  .section-head p{color:var(--ink-soft);font-size:14.5px;margin:8px 0 0;max-width:680px;}
+
+  /* RELAY VISUAL */
+  .relay{
+    display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:18px;
+    margin:36px 0 52px;
+  }
+  .relay-lane{
+    border-radius:14px;padding:20px 22px;position:relative;
+  }
+  .relay-lane.servidor{background:var(--servidor-tint);border:1px solid #C7DBEA;}
+  .relay-lane.cgp{background:var(--cgp-tint);border:1px solid #D8CCEC;}
+  .relay-lane .tag{font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px;}
+  .relay-lane.servidor .tag{color:var(--servidor-dark);}
+  .relay-lane.cgp .tag{color:var(--cgp-dark);}
+  .relay-lane .title{font-family:var(--serif);font-size:19px;margin-bottom:4px;}
+  .relay-lane .desc{font-size:13px;color:var(--ink-soft);}
+  .relay-arrow{
+    font-size:26px;color:var(--ink-soft);opacity:.55;
+  }
+  @media(max-width:760px){
+    .relay{grid-template-columns:1fr;}
+    .relay-arrow{transform:rotate(90deg);justify-self:center;}
+  }
+
+  /* CHECKLIST COLUMNS */
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-bottom:56px;}
+  @media(max-width:860px){.cols{grid-template-columns:1fr;}}
+  .col-card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;}
+  .col-head{padding:20px 24px;color:#fff;}
+  .col-head.servidor{background:linear-gradient(120deg,var(--servidor-dark),var(--servidor));}
+  .col-head.cgp{background:linear-gradient(120deg,var(--cgp-dark),var(--cgp));}
+  .col-head .tag{font-size:11.5px;text-transform:uppercase;letter-spacing:.1em;opacity:.85;font-weight:700;margin-bottom:6px;}
+  .col-head h3{font-family:var(--serif);font-weight:400;font-size:21px;margin:0 0 10px;}
+  .progress-track{height:7px;background:rgba(255,255,255,.28);border-radius:99px;overflow:hidden;}
+  .progress-fill{height:100%;background:#fff;width:0%;transition:width .3s ease;}
+  .progress-label{font-size:12px;margin-top:7px;opacity:.9;}
+
+  .col-body{padding:8px 10px 14px;}
+  .item{
+    display:flex;align-items:flex-start;gap:12px;padding:13px 14px;border-radius:10px;cursor:pointer;
+  }
+  .item:hover{background:#F6F4EF;}
+  .item input{margin-top:3px;width:17px;height:17px;flex:none;accent-color:var(--cgp);cursor:pointer;}
+  .col-card.servidor-card .item input{accent-color:var(--servidor);}
+  .item label{font-size:13.8px;cursor:pointer;color:var(--ink);}
+  .item.done label{color:var(--ink-soft);text-decoration:line-through;text-decoration-color:#C7C3B8;}
+  .item .note{display:block;font-size:12px;color:var(--ink-soft);margin-top:3px;text-decoration:none !important;}
+
+  /* CGP internal grouping */
+  .grp-label{
+    font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--cgp-dark);
+    padding:16px 18px 4px;
+  }
+
+  /* CONDITIONAL BADGE */
+  .cond{
+    display:inline-block;font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:5px;
+    background:var(--amber-tint);color:#8A5A15;margin-left:6px;vertical-align:1px;
+  }
+
+  /* DEADLINE BAR */
+  .deadline-box{
+    background:var(--card);border:1px solid var(--line);border-left:4px solid var(--amber);
+    border-radius:0 14px 14px 0;padding:24px 28px;margin-bottom:56px;
+    display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center;
+  }
+  .deadline-box .icon{font-size:30px;}
+  .deadline-box h4{font-family:var(--serif);font-weight:400;font-size:19px;margin:0 0 6px;color:#5C3D10;}
+  .deadline-box p{margin:0;font-size:13.8px;color:var(--ink-soft);}
+  .deadline-box p b{color:var(--ink);}
+
+  /* CONTACT STRIP */
+  .contact-strip{
+    display:flex;gap:16px;flex-wrap:wrap;margin-bottom:56px;
+  }
+  .contact-card{
+    flex:1;min-width:220px;background:var(--green-tint);border:1px solid #C3E0D0;border-radius:12px;padding:16px 18px;
+  }
+  .contact-card .k{font-size:11px;text-transform:uppercase;letter-spacing:.08em;font-weight:700;color:#1E5E3E;margin-bottom:4px;}
+  .contact-card .v{font-size:14.5px;color:var(--ink);font-family:'SF Mono',Menlo,Consolas,monospace;}
+
+  /* ACTIONS */
+  .actions{display:flex;gap:12px;margin-bottom:10px;flex-wrap:wrap;}
+  .btn{
+    border:1px solid var(--line);background:var(--card);color:var(--ink);padding:10px 18px;border-radius:9px;
+    font-size:13.5px;font-weight:600;cursor:pointer;font-family:var(--sans);
+  }
+  .btn:hover{background:#F4F1EA;}
+  .btn.primary{background:var(--cgp);border-color:var(--cgp);color:#fff;}
+  .btn.primary:hover{background:var(--cgp-dark);}
+
+  footer{
+    text-align:center;padding:36px 20px 10px;color:var(--ink-soft);font-size:12.5px;
+  }
+
+  @media print{
+    header{background:var(--cgp) !important;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+    .step-panel, .col-card, .relay-lane{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+    .actions{display:none;}
+    .step-tab{cursor:default;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="eyebrow">CGP · IFSP Campus Salto — Processo Eletrônico SUAP</div>
+    <h1>Fluxograma de Aposentadoria</h1>
+    <p class="sub">Quem apresenta o quê: separação clara entre os documentos pessoais do servidor e as certidões que a Coordenadoria de Gestão de Pessoas deve anexar, com o passo a passo completo no SUAP.</p>
+    <div class="badge-row">
+      <span class="badge">Prazo legal: até 30 dias (art. 49, Lei 9.784/99)</span>
+      <span class="badge">Publicação no Diário Oficial da União</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <!-- RELAY VISUAL -->
+  <div class="relay">
+    <div class="relay-lane servidor">
+      <div class="tag">Etapa 1 — Servidor</div>
+      <div class="title">Reúne e apresenta</div>
+      <div class="desc">Documentos pessoais e requerimento preenchido no SUAP</div>
+    </div>
+    <div class="relay-arrow">→</div>
+    <div class="relay-lane cgp">
+      <div class="tag">Etapa 2 — CGP</div>
+      <div class="title">Junta e encaminha</div>
+      <div class="desc">Certidões funcionais, tempo de serviço e portarias ao processo</div>
+    </div>
+  </div>
+
+  <!-- PROCESS STEPPER -->
+  <div class="section-head">
+    <div class="eyebrow-dark">Fluxo processual no SUAP</div>
+    <h2>Passo a passo, do login à publicação</h2>
+    <p>Clique em cada etapa para ver o caminho exato de navegação e as ações necessárias.</p>
+  </div>
+
+  <div class="stepper" id="stepper"></div>
+  <div id="panels"></div>
+
+  <!-- CHECKLISTS -->
+  <div class="section-head">
+    <div class="eyebrow-dark">Divisão de responsabilidades</div>
+    <h2>Checklist de documentos</h2>
+    <p>Marque os itens à medida que forem reunidos ou anexados. O progresso é salvo automaticamente neste navegador.</p>
+  </div>
+
+  <div class="cols">
+    <div class="col-card servidor-card">
+      <div class="col-head servidor">
+        <div class="tag">Apresentado pelo servidor</div>
+        <h3>Documentos pessoais</h3>
+        <div class="progress-track"><div class="progress-fill" id="fill-serv"></div></div>
+        <div class="progress-label" id="label-serv">0 de 0 reunidos</div>
+      </div>
+      <div class="col-body" id="list-servidor"></div>
+    </div>
+
+    <div class="col-card cgp-card">
+      <div class="col-head cgp">
+        <div class="tag">Anexado pela CGP</div>
+        <h3>Certidões e comprovações funcionais</h3>
+        <div class="progress-track"><div class="progress-fill" id="fill-cgp"></div></div>
+        <div class="progress-label" id="label-cgp">0 de 0 anexados</div>
+      </div>
+      <div class="col-body" id="list-cgp"></div>
+    </div>
+  </div>
+
+  <!-- DEADLINE -->
+  <div class="deadline-box">
+    <div class="icon">⏱</div>
+    <div>
+      <h4>Contagem do prazo</h4>
+      <p>O prazo de <b>até 30 dias</b> (prorrogável por igual período, art. 49 da Lei 9.784/99) só começa a contar <b>a partir do recebimento da documentação completa</b> pelo setor competente. Documentação incompleta interrompe o prazo.</p>
+    </div>
+  </div>
+
+  <!-- CONTACTS -->
+  <div class="contact-strip">
+    <div class="contact-card">
+      <div class="k">PAD — Reitoria</div>
+      <div class="v">dapad@ifsp.edu.br</div>
+    </div>
+    <div class="contact-card">
+      <div class="k">Encaminhamento final</div>
+      <div class="v">CGP ou CLN — conforme lotação do servidor</div>
+    </div>
+    <div class="contact-card">
+      <div class="k">Acesso ao SUAP</div>
+      <div class="v">suap.ifsp.edu.br</div>
+    </div>
+  </div>
+
+  <div class="actions">
+    <button class="btn primary" onclick="window.print()">Imprimir / salvar em PDF</button>
+    <button class="btn" onclick="resetAll()">Reiniciar checklist</button>
+  </div>
+
+  <footer>IFSP Campus Salto — Coordenação de Gestão de Pessoas · Uso interno</footer>
+</div>
+
+<script>
+// ---------- STEP DATA ----------
+const steps = [
+  {
+    num:'1', lbl:'Criar requerimento',
+    title:'Abertura do documento no SUAP',
+    path:'Documentos/Processos → Documentos Eletrônicos → Documentos → Adicionar Documento de Texto',
+    items:[
+      '<b>Tipo de Documento:</b> Requerimento',
+      '<b>Modelo:</b> Aposentadoria',
+      '<b>Nível de Acesso:</b> Restrito',
+      '<b>Setor Dono:</b> setor de exercício do servidor',
+      '<b>Assunto:</b> Aposentadoria'
+    ],
+    note:null
+  },
+  {
+    num:'2', lbl:'Editar e assinar',
+    title:'Edição do requerimento',
+    path:'Salvar e continuar editando → Editar → Texto',
+    items:[
+      'Preencher os espaços em branco conforme os dados exigidos',
+      'Salvar e Visualizar → Concluir',
+      'Assinar com senha → Definir indicador',
+      'Selecionar perfil, digitar senha → Assinar Documento',
+      'Finalizar documento → Criar Processo'
+    ],
+    note:'Os comprovantes exigidos deverão ser anexados ao processo eletrônico separadamente (ver etapa 4).'
+  },
+  {
+    num:'3', lbl:'Criar processo',
+    title:'Criação do Processo Eletrônico',
+    path:'Criar Processo',
+    items:[
+      '<b>Interessado:</b> nome do requerente/servidor',
+      '<b>Tipo de Processo:</b> Pessoal — Aposentadoria: Concessão',
+      '<b>Assunto:</b> Aposentadoria',
+      '<b>Nível de Acesso:</b> Restrito (sugestão)',
+      '<b>Setor de Criação:</b> setor de exercício do servidor',
+      'Confirmar'
+    ],
+    note:null
+  },
+  {
+    num:'4', lbl:'Anexar documentos',
+    title:'Upload dos documentos exigidos',
+    path:'Upload de Documento Externo',
+    items:[
+      '<b>Arquivo:</b> documento digitalizado em PDF, até 10MB',
+      '<b>Tipo de Conferência:</b> Cópia simples (docs físicos digitalizados) ou Documento Original (comprovantes eletrônicos com código de autenticidade)',
+      '<b>Tipo:</b> Comprovante',
+      '<b>Assunto:</b> especificar o documento anexado',
+      '<b>Nível de Acesso:</b> Restrito · <b>Setor dono:</b> setor de exercício do servidor',
+      'Salvar → identificar perfil e senha → Assinar documento'
+    ],
+    note:'Repetir este procedimento para cada documento a ser anexado, quantas vezes forem necessárias.'
+  },
+  {
+    num:'5', lbl:'Encaminhar',
+    title:'Encaminhamento e publicação',
+    path:'Encaminhar processo → CGP ou CLN, conforme lotação do servidor',
+    items:[
+      'Após a inclusão de todos os documentos digitalizados, encaminhar o processo à CGP ou CLN',
+      'Aguardar a análise do processo de aposentadoria',
+      'A portaria de aposentadoria é publicada no Diário Oficial da União dentro do prazo legal'
+    ],
+    note:'Prazo de execução: até 30 dias, prorrogável por igual período (art. 49, Lei 9.784/99). O prazo é contado a partir da recepção da documentação completa.'
+  }
+];
+
+const stepperEl = document.getElementById('stepper');
+const panelsEl = document.getElementById('panels');
+
+steps.forEach((s,i)=>{
+  const tab = document.createElement('button');
+  tab.className = 'step-tab' + (i===0?' active':'');
+  tab.innerHTML = `<span class="num">${s.num}</span><span class="lbl">${s.lbl}</span>`;
+  tab.onclick = ()=>selectStep(i);
+  stepperEl.appendChild(tab);
+
+  const panel = document.createElement('div');
+  panel.className = 'step-panel' + (i===0?' active':'');
+  panel.id = 'panel-'+i;
+  panel.innerHTML = `
+    <h3>${s.title}</h3>
+    <div class="path">${s.path}</div>
+    <ol>${s.items.map(it=>`<li>${it}</li>`).join('')}</ol>
+    ${s.note ? `<div class="step-note">${s.note}</div>` : ''}
+  `;
+  panelsEl.appendChild(panel);
+});
+
+function selectStep(i){
+  document.querySelectorAll('.step-tab').forEach((t,idx)=>t.classList.toggle('active', idx===i));
+  document.querySelectorAll('.step-panel').forEach((p,idx)=>p.classList.toggle('active', idx===i));
+}
+
+// ---------- CHECKLIST DATA ----------
+const servidorItems = [
+  {id:'s1', text:'Requerimento de Aposentadoria preenchido e assinado no SUAP'},
+  {id:'s2', text:'Cópia da última Declaração de Imposto de Renda'},
+  {id:'s3', text:'Cópia do último contracheque'},
+  {id:'s4', text:'Cópia do CPF'},
+  {id:'s5', text:'Cópia do RG'},
+  {id:'s6', text:'Cópia do Título de Eleitor'},
+  {id:'s7', text:'Declaração de dependentes', note:'preenchida junto ao formulário de aposentadoria'},
+  {id:'s8', text:'Declaração de acúmulo de cargos ou proventos', note:'com cópia da portaria de concessão do outro órgão, se houver acúmulo', cond:'se aplicável'}
+];
+
+const cgpItems = [
+  {grp:'Certidões funcionais'},
+  {id:'c1', text:'Certidão/Declaração do setor de patrimônio local', note:'pendência ou não de materiais e bens públicos'},
+  {id:'c2', text:'Certidão/Declaração do setor de PAD (Reitoria)', note:'solicitar via dapad@ifsp.edu.br'},
+  {id:'c3', text:'Certidão/Declaração do setor de Gestão de Pessoas local', note:'confirma lançamento de afastamentos/licenças/faltas e eventual afastamento para qualificação'},
+  {grp:'Tempo de serviço e contribuição'},
+  {id:'c4', text:'Mapa de Tempo de Serviço extraído do SIAPE', note:'comando CAEMTRQAPOS'},
+  {id:'c5', text:'Certidões de Tempo de Contribuição/Serviço averbadas', note:'consultar o Mapa de Tempo de Serviço no SIAPE'},
+  {id:'c6', text:'Processo com laudo pericial de Insalubridade/Periculosidade', note:'apenas se houve Tempo Especial na vida funcional (majoração 1.2 ou 1.4)', cond:'se aplicável'},
+  {grp:'Específicos — Docentes'},
+  {id:'c7', text:'Portaria de Afastamento para Qualificação', note:'Mestrado ou Doutorado, art. 96-A da Lei 8.112/90', cond:'se docente'},
+  {id:'c8', text:'Portaria de Ingresso no Regime de Dedicação Exclusiva (RDE)', note:'não se aplica se o ingresso já foi direto no regime, sem alteração de jornada — checar CACOPCA no SIAPE', cond:'se docente'},
+  {grp:'Incentivos e incorporações'},
+  {id:'c9', text:'Diploma/Certificado do último Incentivo à Qualificação ou Retribuição por Titulação', note:'TAE ou Docente, conforme cadastro'},
+  {id:'c10', text:'Processo de Incorporação de Quintos', note:'apenas se houver rubrica VPNI no contracheque', cond:'se aplicável'}
+];
+
+function buildList(containerId, items, prefix){
+  const el = document.getElementById(containerId);
+  items.forEach(it=>{
+    if(it.grp){
+      const g = document.createElement('div');
+      g.className='grp-label';
+      g.textContent = it.grp;
+      el.appendChild(g);
+      return;
+    }
+    const row = document.createElement('div');
+    row.className='item';
+    row.id = 'row-'+it.id;
+    row.innerHTML = `
+      <input type="checkbox" id="chk-${it.id}">
+      <label for="chk-${it.id}">${it.text}${it.cond ? `<span class="cond">${it.cond}</span>`:''}${it.note ? `<span class="note">${it.note}</span>`:''}</label>
+    `;
+    el.appendChild(row);
+    const cb = row.querySelector('input');
+    cb.addEventListener('change', ()=>{
+      row.classList.toggle('done', cb.checked);
+      saveState();
+      updateProgress();
+    });
+    row.addEventListener('click', (e)=>{
+      if(e.target.tagName!=='INPUT'){ cb.checked = !cb.checked; cb.dispatchEvent(new Event('change')); }
+    });
+  });
+}
+
+buildList('list-servidor', servidorItems, 's');
+buildList('list-cgp', cgpItems, 'c');
+
+function updateProgress(){
+  const sTotal = servidorItems.length;
+  const sDone = servidorItems.filter(it=>document.getElementById('chk-'+it.id).checked).length;
+  document.getElementById('fill-serv').style.width = (sTotal? (sDone/sTotal*100):0)+'%';
+  document.getElementById('label-serv').textContent = `${sDone} de ${sTotal} reunidos`;
+
+  const cList = cgpItems.filter(it=>!it.grp);
+  const cTotal = cList.length;
+  const cDone = cList.filter(it=>document.getElementById('chk-'+it.id).checked).length;
+  document.getElementById('fill-cgp').style.width = (cTotal? (cDone/cTotal*100):0)+'%';
+  document.getElementById('label-cgp').textContent = `${cDone} de ${cTotal} anexados`;
+}
+
+function saveState(){
+  const state = {};
+  [...servidorItems, ...cgpItems].filter(it=>it.id).forEach(it=>{
+    state[it.id] = document.getElementById('chk-'+it.id).checked;
+  });
+  try{ localStorage.setItem('aposentadoria_checklist', JSON.stringify(state)); }catch(e){}
+}
+
+function loadState(){
+  try{
+    const raw = localStorage.getItem('aposentadoria_checklist');
+    if(!raw) return;
+    const state = JSON.parse(raw);
+    Object.keys(state).forEach(id=>{
+      const cb = document.getElementById('chk-'+id);
+      if(cb){ cb.checked = state[id]; cb.closest('.item').classList.toggle('done', state[id]); }
+    });
+  }catch(e){}
+}
+
+function resetAll(){
+  if(!confirm('Reiniciar todo o checklist? Esta ação não pode ser desfeita.')) return;
+  [...servidorItems, ...cgpItems].filter(it=>it.id).forEach(it=>{
+    const cb = document.getElementById('chk-'+it.id);
+    cb.checked = false;
+    cb.closest('.item').classList.remove('done');
+  });
+  saveState();
+  updateProgress();
+}
+
+loadState();
+updateProgress();
+</script>
+</body>
+</html>
